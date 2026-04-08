@@ -59,10 +59,10 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/memory-persistence/pre-compact.sh"
+            "command": "~/.claude/hooks/mem0-memory/pre-compact.sh"
           }
         ],
-        "description": "Save state before context compaction"
+        "description": "Save critical context to mem0 before compaction (falls back silently if mem0 not installed)"
       }
     ],
     "SessionStart": [
@@ -71,10 +71,10 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/memory-persistence/session-start.sh"
+            "command": "~/.claude/hooks/mem0-memory/session-start.sh"
           }
         ],
-        "description": "Load previous context on new session"
+        "description": "Load relevant memories from mem0 at session start (semantic search over past sessions)"
       }
     ],
     "PostToolUse": [
@@ -135,10 +135,10 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/memory-persistence/session-end.sh"
+            "command": "~/.claude/hooks/mem0-memory/session-end.sh"
           }
         ],
-        "description": "Persist session state on end"
+        "description": "Signal Claude to extract and save key learnings to mem0 at session end"
       },
       {
         "matcher": "*",
